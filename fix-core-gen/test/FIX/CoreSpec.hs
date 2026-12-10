@@ -28,6 +28,15 @@ spec = do
     fieldTypeExampleSpec
       "0.5"
       (Qty 0.5)
+    fieldTypeExampleSpec
+      "10000000"
+      (Qty 10000000)
+    fieldTypeExampleSpec
+      "12345678.9"
+      (Qty 12345678.9)
+    fieldTypeExampleSpec
+      "0.0001"
+      (Qty 0.0001)
   describe "Amount" $ do
     fieldTypeSpec @Amount
     fieldTypeExampleSpec
@@ -36,6 +45,15 @@ spec = do
     fieldTypeExampleSpec
       "0.5"
       (Amount 0.5)
+    fieldTypeExampleSpec
+      "10000000"
+      (Amount 10000000)
+    fieldTypeExampleSpec
+      "12345678.9"
+      (Amount 12345678.9)
+    fieldTypeExampleSpec
+      "0.0001"
+      (Amount 0.0001)
   describe "PriceVal" $ do
     fieldTypeSpec @PriceVal
     fieldTypeExampleSpec
@@ -44,6 +62,15 @@ spec = do
     fieldTypeExampleSpec
       "0.5"
       (PriceVal 0.5)
+    fieldTypeExampleSpec
+      "10000000"
+      (PriceVal 10000000)
+    fieldTypeExampleSpec
+      "12345678.9"
+      (PriceVal 12345678.9)
+    fieldTypeExampleSpec
+      "0.0001"
+      (PriceVal 0.0001)
   describe "PriceOffset" $ do
     fieldTypeSpec @PriceOffset
     fieldTypeExampleSpec
@@ -52,6 +79,15 @@ spec = do
     fieldTypeExampleSpec
       "0.5"
       (PriceOffset 0.5)
+    fieldTypeExampleSpec
+      "10000000"
+      (PriceOffset 10000000)
+    fieldTypeExampleSpec
+      "12345678.9"
+      (PriceOffset 12345678.9)
+    fieldTypeExampleSpec
+      "0.0001"
+      (PriceOffset 0.0001)
   describe "LocalMktDate" $ do
     fieldTypeExampleSpec
       "20190605"
