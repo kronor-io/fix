@@ -22,10 +22,10 @@ import Data.Validity.Text ()
 import Data.Validity.Time ()
 import Data.Void
 import GHC.Generics (Generic)
+import Numeric (showFFloat)
 import Text.Megaparsec
 import Text.Megaparsec.Byte
 import Text.Megaparsec.Byte.Lexer
-import Text.Printf
 import Text.Read (readMaybe)
 
 type Tag = Word
@@ -59,6 +59,16 @@ instance IsFieldType Int where
           Nothing -> Left $ "Could not Read Int from String: " <> show s
           Just w -> Right w
 
+-- | Render a FIX float field: plain decimal digits, never exponent notation.
+--
+-- FIX float fields do not allow an exponent, so 12345678.9 must go out as
+-- @12345678.9@ and not @1.23456789e7@. 'showFFloat' with 'Nothing' keeps the
+-- shortest digits that read back to the same 'Double'.
+renderDecimal :: Double -> ByteString
+renderDecimal d =
+  let t = T.pack (showFFloat Nothing d "")
+   in TE.encodeUtf8 (fromMaybe t (T.stripSuffix ".0" t))
+
 newtype Qty = Qty {unQty :: Double}
   deriving (Show, Eq, Generic)
 
@@ -71,7 +81,7 @@ instance Validity Qty where
       ]
 
 instance IsFieldType Qty where
-  toValue = TE.encodeUtf8 . (\t -> fromMaybe t $ T.stripSuffix ".0" t) . T.pack . printf "%g" . unQty
+  toValue = renderDecimal . unQty
   fromValue sb =
     let s = T.unpack $ TE.decodeLatin1 sb
      in case readMaybe s of
@@ -90,7 +100,7 @@ instance Validity Amount where
       ]
 
 instance IsFieldType Amount where
-  toValue = TE.encodeUtf8 . (\t -> fromMaybe t $ T.stripSuffix ".0" t) . T.pack . printf "%g" . unAmount
+  toValue = renderDecimal . unAmount
   fromValue sb =
     let s = T.unpack $ TE.decodeLatin1 sb
      in case readMaybe s of
@@ -109,7 +119,7 @@ instance Validity PriceVal where
       ]
 
 instance IsFieldType PriceVal where
-  toValue = TE.encodeUtf8 . (\t -> fromMaybe t $ T.stripSuffix ".0" t) . T.pack . printf "%g" . unPriceVal
+  toValue = renderDecimal . unPriceVal
   fromValue sb =
     let s = T.unpack $ TE.decodeLatin1 sb
      in case readMaybe s of
@@ -128,7 +138,7 @@ instance Validity PriceOffset where
       ]
 
 instance IsFieldType PriceOffset where
-  toValue = TE.encodeUtf8 . (\t -> fromMaybe t $ T.stripSuffix ".0" t) . T.pack . printf "%g" . unPriceOffset
+  toValue = renderDecimal . unPriceOffset
   fromValue sb =
     let s = T.unpack $ TE.decodeLatin1 sb
      in case readMaybe s of
